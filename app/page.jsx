@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import Shell from '@/components/site/Shell';
 import Hero from '@/components/home/Hero';
 import KeyHighlights from '@/components/home/KeyHighlights';
@@ -21,6 +22,8 @@ export const metadata = {
 // Sections alternate ink and paper on purpose: hero, key highlights + proof, AHF, heat pump, bench,
 // offer, sectors, About, insights, contact.
 export default function Home() {
+  // the hero's italic word: load it with the page, so it never shows in a stand-in face first
+  preload('/assets/fonts/source-serif-4-italic-var.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (
     <Shell home extra={<><ProductSheet /><CaseSheet /><CertViewer /></>}>
       <Hero />

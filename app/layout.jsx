@@ -39,13 +39,15 @@ const BEFORE_PAINT = `(function () {
     setTimeout(function () { d.classList.remove('is-loading', 'is-loaded'); announce(); }, 350);
   }
   if (off || !document.fonts || !document.fonts.load) return finish();
-  Promise.all([document.fonts.load('600 1em Archivo'), document.fonts.load('1em "Source Serif 4"')]).then(finish, finish);
+  var wanted = [document.fonts.load('600 1em Archivo'), document.fonts.load('1em "Source Serif 4"')];
+  if (location.pathname === '/') wanted.push(document.fonts.load('italic 1em "Source Serif 4"')); // the hero's italic word
+  Promise.all(wanted).then(finish, finish);
   setTimeout(function () { if (!done) d.classList.add('is-loading'); }, 400);
   setTimeout(finish, 3000);
 })();`;
 
 export default function RootLayout({ children }) {
-  // the two fonts every page uses straight away (the italic loads when a heading needs it)
+  // the two fonts every page uses straight away (the italic one is preloaded by the homepage alone)
   preload('/assets/fonts/archivo-var.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   preload('/assets/fonts/source-serif-4-var.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (

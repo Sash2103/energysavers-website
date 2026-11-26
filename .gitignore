@@ -37,3 +37,4 @@ npm-debug.log*
 # Dev-only download cache
 tools/.cache/
 .venv/
+graphify-out/

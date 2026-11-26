@@ -20,13 +20,13 @@
   font-weight: 400;
   font-display: swap;
 }
-/* Italic for the last word of display headings only: fixed weight, optical sizes 24–60 */
+/* Italic for the hero's last word only: fixed weight, optical sizes 24–60 */
 @font-face {
   font-family: "Source Serif 4";
   src: url("/assets/fonts/source-serif-4-italic-var.woff2") format("woff2");
   font-style: italic;
   font-weight: 400 700;
-  font-display: swap;
+  font-display: block;   /* only the hero's last word uses it: wait for it (it is preloaded) rather than swap */
 }
 
 /* ---------------------------------------------------------------- tokens */
@@ -1162,9 +1162,6 @@ picture { display: block; }
       linear-gradient(to right, rgba(12, 27, 34, .92), rgba(12, 27, 34, .84) 45%, rgba(12, 27, 34, .3) 80%, rgba(12, 27, 34, .15));
   }
 }
-/* phones: the pause button sits in the top corner, clear of the picture under the text */
-.page-head__pause { position: absolute; right: var(--gutter); top: 14px; border-color: rgba(242, 240, 234, .3); }
-@media (min-width: 960px) { .page-head__pause { top: auto; bottom: 20px; right: max(var(--gutter), (100% - var(--wrap)) / 2); } }
 .page-head__grid { display: grid; gap: 36px 64px; }
 @media (min-width: 960px) {
   .page-head__grid--media { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
@@ -1188,14 +1185,27 @@ picture { display: block; }
 .page-head__actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .page-head__media { display: grid; place-items: center; }
 .page-head__media img { width: auto; height: auto; max-width: 100%; max-height: min(460px, 60vh); }
-.page-head__media:not(.page-head__media--plate) img { border: 1px solid var(--rule); }
-/* a product made on white, on its plate; it is never shown larger than the file, and the plate is
-   sized to the picture (--plate-w, set by PageHead) */
-.page-head__media--plate { position: relative; width: min(100%, var(--plate-w, 520px)); justify-self: center; aspect-ratio: 5 / 4; }
-@media (max-width: 959px) { .page-head__media--plate { width: min(100%, 320px); justify-self: start; } }
-.page-head__media--plate img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; padding: clamp(20px, 3vw, 36px); object-fit: scale-down; }
-.page-head__media--crop { width: 100%; }
-.page-head__media--crop img { width: 100%; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; object-position: 68% 50%; }
+/* The picture beside the title is always the same card: 4:3, the same width on every page, so the
+   heads of the product, solution and case pages read as one set. A photo fills it, pulled toward the
+   site's ink so a saturated stock photo doesn't fight the page; a product made on white sits on a
+   soft plate, never larger than its file. */
+.page-head__media--card {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(100%, 520px); justify-self: end; aspect-ratio: 4 / 3;
+  border: 1px solid var(--rule); background: var(--ink-2);
+  box-shadow: 0 28px 60px -32px rgba(0, 0, 0, .7);
+}
+@media (max-width: 959px) { .page-head__media--card { justify-self: start; width: min(100%, 420px); } }
+.page-head__media--card img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: 50% 50%; border: 0; }
+.page-head__media--card:not(.page-head__media--plate) img { filter: saturate(.7) contrast(1.04) brightness(.96); transform: scale(1.02); }  /* the 1.02 trims a white hairline some old photos carry */
+.page-head__media--card:not(.page-head__media--plate)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--ink-3); mix-blend-mode: color; opacity: .4;
+}
+.page-head__media--card.page-head__media--plate {
+  background: radial-gradient(110% 95% at 50% 38%, #EBE8E0 0%, var(--plate) 55%, #D3CFC3 100%);
+}
+.page-head__media--card.page-head__media--plate img { padding: clamp(24px, 4vw, 48px); object-fit: scale-down; }
 .page-head__media--wide { margin-top: clamp(32px, 4vw, 48px); display: block; }
 .page-head__media--wide img { width: 100%; max-height: none; aspect-ratio: 21 / 9; object-fit: cover; }
 .page-head__media--wide picture:not(.pic) img { aspect-ratio: auto; }
@@ -1469,6 +1479,20 @@ html.is-loaded .loader { opacity: 0; transition: opacity .35s var(--ease); }
 }
 @keyframes sheet-in { from { transform: translateX(32px); opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Moving between pages fades: the page you leave dissolves into the next (a cross-document view
+   transition: Chrome, Edge, Safari 18.2+). Browsers without it fade the new page in instead.
+   Not with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-out .22s var(--ease) both; }
+  ::view-transition-new(root) { animation: page-in .45s var(--ease) both; }
+  @supports not (view-transition-name: none) {
+    html[data-motion="on"] body { animation: page-in .45s var(--ease) both; }
+  }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; } }
 
 /* loader: squares light in phase order (90° apart), like a rotating phasor */
 html[data-motion="on"] .mark--loader .mark__sq { animation: phase 1.2s steps(1, end) infinite; }

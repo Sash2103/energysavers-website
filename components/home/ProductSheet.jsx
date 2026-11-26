@@ -31,7 +31,7 @@ export default function ProductSheet() {
           </div>
         </article>
         <article className="product" id="product-svg" data-line="Power Quality" hidden>
-          <div className="product__media"><Pic src="/assets/img/p-svg-200.webp" width="200" height="200" alt="Static var generator module" loading="lazy" decoding="async" /></div>
+          <div className="product__media"><Pic src="/assets/img/p-svg-480.webp" srcSet="/assets/img/p-svg-480.webp 480w, /assets/img/p-svg-800.webp 800w" sizes="(min-width: 960px) 420px, 90vw" width="800" height="450" alt="Static var generator module" loading="lazy" decoding="async" /></div>
           <div className="product__text">
             <h2 className="product__name"><a href="/static-var-generator/">Static Var Generator<Icon name="arrow" /></a></h2>
             <p className="product__models">SVG · SVG Pro · ASVG</p>
@@ -67,7 +67,7 @@ export default function ProductSheet() {
           </div>
         </article>
         <article className="product" id="product-ups" data-line="Power Quality" hidden>
-          <div className="product__media"><Pic src="/assets/img/p-ups-200.webp" width="200" height="200" alt="Uninterrupted power supply cabinet" loading="lazy" decoding="async" /></div>
+          <div className="product__media"><Pic src="/assets/img/p-ups-480.webp" srcSet="/assets/img/p-ups-480.webp 480w, /assets/img/p-ups-800.webp 800w" sizes="(min-width: 960px) 420px, 90vw" width="800" height="450" alt="Uninterrupted power supply cabinet" loading="lazy" decoding="async" /></div>
           <div className="product__text">
             <h2 className="product__name"><a href="/uninterrupted-power-supply/">Uninterrupted Power Supply<Icon name="arrow" /></a></h2>
             <p className="product__models">UPS</p>

@@ -8,7 +8,7 @@ Writes: public/assets/img/<name>-<width>.webp and public/assets/img/manifest.jso
 Source files are cached in tools/.cache/ (git-ignored).
 """
 import io, json, os, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "tools", ".cache")
@@ -23,6 +23,8 @@ def pexels(photo_id):
 
 # name, source path, kind, output widths[, options]
 #   options: {"crop": (left, top, right, bottom)} as fractions of the source, applied before resizing
+#            {"upscale": True} lets a width go past the source's own (Lanczos + a light unsharp mask): the old
+#            site only has small copies of these, and a retina screen shows them at twice their CSS size
 #   photo   -> webp + jpg, cover crops handled in CSS
 #   cutout  -> webp + png, keeps transparency, shown on paper with multiply
 #   doc     -> webp + jpg (certificates)
@@ -30,22 +32,22 @@ MANIFEST = [
     # case-study site photos. The old site only has ~360px copies, so these are sharper photos of the
     # same places: the larger copy in their own media library, or free Pexels photos.
     # Dubai Medical and BID Factory have no better source yet (they only show in the case sheet).
-    ("case-dubai-medical", "2023/02/dubai-medical-University-hospital-min.png", "photo", [453]),
+    ("case-dubai-medical", "2023/02/dubai-medical-University-hospital-min.png", "photo", [453, 906], {"upscale": True}),
     ("case-emicool",       pexels(17232659),                                    "photo", [480, 960, 1440], {"crop": (0, .13, 1, .63)}),
-    ("case-bid-factory",   "2023/02/bif-factory-min.png",                       "photo", [453]),
+    ("case-bid-factory",   "2023/02/bif-factory-min.png",                       "photo", [453, 906], {"upscale": True}),
     ("case-dp-world",      pexels(39621561),                                    "photo", [480, 960, 1440]),
     ("case-burj-al-arab",  "2023/01/51664-burj-al-arab-hotel-min.jpg",          "photo", [480, 960, 1440]),
     ("case-wild-wadi",     pexels(36168069),                                    "photo", [480, 960, 1440]),
     ("case-mina-asalam",   pexels(35171522),                                    "photo", [480, 960, 1440]),
     # their own field photos and report excerpts
     ("field-panel-analyser",  "2023/03/1.-Energy-Audit-min.png",              "photo", [480, 960, 1203]),
-    ("field-analyser-screen", "2023/03/2.-PQ-Audit-Measurement-1-min.png",    "photo", [480, 830]),
-    ("field-pq-install-1",    "2023/02/2.-Power-Quality-Solutions-1-min.png", "photo", [480, 632]),
-    ("field-pq-install-2",    "2023/02/2.-Power-Quality-Solutions-2-min.png", "photo", [480, 691]),
+    ("field-analyser-screen", "2023/03/2.-PQ-Audit-Measurement-1-min.png",    "photo", [480, 830, 1244], {"upscale": True}),
+    ("field-pq-install-1",    "2023/02/2.-Power-Quality-Solutions-1-min.png", "photo", [480, 632, 948],  {"upscale": True}),
+    ("field-pq-install-2",    "2023/02/2.-Power-Quality-Solutions-2-min.png", "photo", [480, 691, 1036], {"upscale": True}),
     ("field-plant-room",      "2023/02/3.-HVAC-Optimization-min.png",         "photo", [480, 960, 1306]),
     ("report-waveforms",      "2023/02/1.-Power-Quality-Audit-2-min.png",     "doc",   [662]),
-    ("report-thd",            "2023/04/Harmonic-Studies-1.png",               "doc",   [624]),
-    ("report-spectrum",       "2023/04/Harmonic-Simulation-Studies-1.png",    "doc",   [624]),
+    ("report-thd",            "2023/04/Harmonic-Studies-1.png",               "doc",   [624, 936],  {"upscale": True}),
+    ("report-spectrum",       "2023/04/Harmonic-Simulation-Studies-1.png",    "doc",   [624, 936],  {"upscale": True}),
     ("solution-automation",   "2026/04/Siemens-WinCC-in-UAE.jpg",             "photo", [480, 960]),
     ("pq-rental-kit",         "2023/01/PQ-300-feature-min.png",               "cutout", [480, 900]),
     # About: Business Bay, where the Dubai office is
@@ -77,8 +79,9 @@ MANIFEST = [
     # products (sheets)
     ("p-ahf",            "2023/01/AHF-min.png",                       "cutout", [400, 700]),
     ("p-ahf-pro",        "2023/02/AHF-Pro.png",                       "cutout", [328]),
-    ("p-svg",            "2023/01/Untitled-design-92-min.png",        "cutout", [200]),
-    ("p-ups",            "2023/01/Untitled-design-93-min.png",        "cutout", [200]),
+    # Sinexcel's own studio renders (sinexcel.com product pages), cropped 4:3; the old site's 200px copies were too small
+    ("p-svg",            "local/sinexcel-svg.jpg",                    "photo",  [480, 800]),
+    ("p-ups",            "local/sinexcel-ups.jpg",                    "photo",  [480, 800]),
     ("p-oskar",          "2023/03/Voltage-Stabilizer.png",            "cutout", [267]),
     ("p-pq-mobile",      "2023/03/PQ-Mobile-Analyser.png",            "cutout", [480, 1124]),
     ("p-pq-box-50",      "2023/03/PQ-Box-50-min-1.jpg",               "photo",  [408]),
@@ -104,6 +107,8 @@ MANIFEST = [
 
 
 def fetch(path):
+    if path.startswith("local/"):   # kept in tools/sources/ (not downloadable from anywhere)
+        return os.path.join(ROOT, "tools", "sources", path[len("local/"):])
     os.makedirs(CACHE, exist_ok=True)
     url = path if "://" in path else BASE + path
     local = os.path.join(CACHE, path.rsplit("/", 1)[-1] if "://" in path else path.replace("/", "_"))
@@ -143,9 +148,11 @@ def main():
             im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
         w0, h0 = im.size
         files = []
-        for w in sorted(set(min(w, w0) for w in widths)):
+        for w in sorted(set(w if opts.get("upscale") else min(w, w0) for w in widths)):
             h = round(h0 * w / w0)
             r = im.resize((w, h), Image.LANCZOS) if w != w0 else im
+            if w > w0:
+                r = r.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
             base = os.path.join(OUT, f"{name}-{w}")
             # WebP for every browser (Safari 14+, 2020); tools/build-avif.py adds smaller AVIF copies
             r.save(base + ".webp", "WEBP", quality=80 if kind != "doc" else 86, method=6)

@@ -11,7 +11,10 @@ export const CASES = [
     place: "Dubai",
     year: "2022",
     scope: ["Harmonics Mitigation Solutions", "Active Harmonic Filters (AHF) Installation"],
-    photo: { src: "/assets/img/case-dubai-medical-453.webp", width: 453, height: 330, alt: "Dubai Medical University Hospital building" },
+    photo: { src: "/assets/img/case-dubai-medical-453.webp",
+      srcSet: "/assets/img/case-dubai-medical-453.webp 453w, /assets/img/case-dubai-medical-906.webp 906w",
+      sizes: "(min-width: 960px) 460px, 100vw",
+      width: 906, height: 660, alt: "Dubai Medical University Hospital building" },
     findings: [
       { title: "Key findings", items: [
         "Non-compliance to utility regulations",
@@ -80,7 +83,10 @@ export const CASES = [
     place: "Al Quoz, Dubai",
     year: "2021",
     scope: ["Harmonics & Reactive Power Solutions", "Installation of SVG/AHF Hybrid Rack-Mounted Panel"],
-    photo: { src: "/assets/img/case-bid-factory-453.webp", width: 453, height: 329, alt: "Loading bay of the BID factory in Al Quoz, Dubai" },
+    photo: { src: "/assets/img/case-bid-factory-453.webp",
+      srcSet: "/assets/img/case-bid-factory-453.webp 453w, /assets/img/case-bid-factory-906.webp 906w",
+      sizes: "(min-width: 960px) 460px, 100vw",
+      width: 906, height: 658, alt: "Loading bay of the BID factory in Al Quoz, Dubai" },
     findings: [
       { title: "Key findings", items: [
         "Critical power quality parameters (low PF & high harmonics)",

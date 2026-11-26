@@ -102,7 +102,8 @@ def tasks(force):
         if m["alpha"]:
             continue
         src = m["src"]
-        source = os.path.join(CACHE, src.rsplit("/", 1)[-1] if "://" in src else src.replace("/", "_"))
+        source = (os.path.join(ROOT, "tools", "sources", src[len("local/"):]) if src.startswith("local/")
+                  else os.path.join(CACHE, src.rsplit("/", 1)[-1] if "://" in src else src.replace("/", "_")))
         files = [[w, f"assets/img/{name}-{w}.webp"] for w in m["widths"]]
         if os.path.exists(source) and todo(files):
             yield name, source, m.get("crop"), files
@@ -113,7 +114,8 @@ def tasks(force):
             continue
         if not all(os.path.exists(os.path.join(PUBLIC, f)) for _, f in files):
             continue  # not used by any page, so never encoded
-        source = os.path.join(CACHE, "uploads", path)
+        swap = {"2023/01/Untitled-design-92-min.png": "sinexcel-svg.jpg", "2023/01/Untitled-design-93-min.png": "sinexcel-ups.jpg"}  # as SWAP in build-images.py
+        source = os.path.join(ROOT, "tools", "sources", swap[path]) if path in swap else os.path.join(CACHE, "uploads", path)
         if os.path.exists(source) and todo(files):
             yield path, source, None, files
 

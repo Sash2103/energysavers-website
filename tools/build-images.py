@@ -28,7 +28,17 @@ UPLOADS = "https://www.energysavers.me/wp-content/uploads/"
 STILL_ONLY = {"2023/04/sec-200-support-right.gif"}
 
 
+# Old-site images replaced by a better picture of the same product (kept in tools/sources/). Everything else
+# (page data, file names, the pages' use of the path) still goes by the old path.
+SWAP = {
+    "2023/01/Untitled-design-92-min.png": "sinexcel-svg.jpg",   # Static Var Generator
+    "2023/01/Untitled-design-93-min.png": "sinexcel-ups.jpg",   # Uninterrupted Power Supply
+}
+
+
 def original(path):
+    if path in SWAP:
+        return os.path.join(ROOT, "tools", "sources", SWAP[path])
     src = os.path.join(CACHE, path)
     if not os.path.exists(src) or not os.path.getsize(src):
         os.makedirs(os.path.dirname(src), exist_ok=True)
@@ -78,7 +88,9 @@ def measure(path, encode):
     # a product shot on white has white corners; a photo does not
     rgb = rgba.convert("RGB")
     corners = [rgb.getpixel((x, y)) for x in (0, W - 1) for y in (0, H - 1)]
-    info["white_corners"] = all(min(c) >= 238 for c in corners)
+    # ...and white edges: a photo with rounded corners (the Sensors picture) also has white corner pixels
+    edges = [rgb.getpixel(xy) for xy in ((W // 2, 4), (W // 2, H - 5), (4, H // 2), (W - 5, H // 2))]
+    info["white_corners"] = all(min(c) >= 238 for c in corners) and (W <= 300 or sum(min(c) >= 238 for c in edges) >= 3)
     # how light the visible pixels are: decides whether an icon set sits on ink or paper
     small = rgba.resize((32, 32))
     px = [p for p in small.getdata() if p[3] > 128]

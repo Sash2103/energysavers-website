@@ -10,7 +10,7 @@ export default function ServiceCards({ page = false }) {
   const items = (
     <>
       <li className="svc">
-        <figure className="svc__media svc__media--photo"><Pic src="/assets/img/field-pq-install-2-691.webp" srcSet="/assets/img/field-pq-install-2-480.webp 480w, /assets/img/field-pq-install-2-691.webp 691w" sizes={sizes} width="691" height="574" alt="Two power quality analysers logging at an open switchboard during an audit" loading="lazy" decoding="async" /></figure>
+        <figure className="svc__media svc__media--photo"><Pic src="/assets/img/field-pq-install-2-691.webp" srcSet="/assets/img/field-pq-install-2-480.webp 480w, /assets/img/field-pq-install-2-691.webp 691w, /assets/img/field-pq-install-2-1036.webp 1036w" sizes={sizes} width="1036" height="861" alt="Two power quality analysers logging at an open switchboard during an audit" loading="lazy" decoding="async" /></figure>
         <div className="svc__body">
           <p className="svc__num" aria-hidden="true">01</p>
           <Name className="svc__name"><a href="/energy-audit/">Energy Audit</a></Name>
@@ -18,7 +18,7 @@ export default function ServiceCards({ page = false }) {
         </div>
       </li>
       <li className="svc">
-        <figure className="svc__media svc__media--photo"><Pic src="/assets/img/field-analyser-screen-830.webp" srcSet="/assets/img/field-analyser-screen-480.webp 480w, /assets/img/field-analyser-screen-830.webp 830w" sizes={sizes} width="830" height="622" alt="Power quality analyser screen showing live readings during a measurement" loading="lazy" decoding="async" /></figure>
+        <figure className="svc__media svc__media--photo"><Pic src="/assets/img/field-analyser-screen-830.webp" srcSet="/assets/img/field-analyser-screen-480.webp 480w, /assets/img/field-analyser-screen-830.webp 830w, /assets/img/field-analyser-screen-1244.webp 1244w" sizes={sizes} width="1244" height="933" alt="Power quality analyser screen showing live readings during a measurement" loading="lazy" decoding="async" /></figure>
         <div className="svc__body">
           <p className="svc__num" aria-hidden="true">02</p>
           <Name className="svc__name"><a href="/pq-audit-and-measurement/">PQ Audit and Measurement</a></Name>
@@ -26,7 +26,7 @@ export default function ServiceCards({ page = false }) {
         </div>
       </li>
       <li className="svc">
-        <figure className="svc__media svc__media--doc"><Pic src="/assets/img/report-thd-624.webp" width="624" height="340" alt="Report excerpt: total harmonic distortion in voltage recorded over the measurement period" loading="lazy" decoding="async" /></figure>
+        <figure className="svc__media svc__media--doc"><Pic src="/assets/img/report-thd-624.webp" srcSet="/assets/img/report-thd-624.webp 624w, /assets/img/report-thd-936.webp 936w" sizes={sizes} width="936" height="510" alt="Report excerpt: total harmonic distortion in voltage recorded over the measurement period" loading="lazy" decoding="async" /></figure>
         <div className="svc__body">
           <p className="svc__num" aria-hidden="true">03</p>
           <Name className="svc__name"><a href="/harmonic-studies/">Harmonic Studies</a></Name>
@@ -34,7 +34,7 @@ export default function ServiceCards({ page = false }) {
         </div>
       </li>
       <li className="svc">
-        <figure className="svc__media svc__media--doc"><Pic src="/assets/img/report-spectrum-624.webp" width="624" height="374" alt="Report excerpt: harmonic spectrum of the current, by harmonic order" loading="lazy" decoding="async" /></figure>
+        <figure className="svc__media svc__media--doc"><Pic src="/assets/img/report-spectrum-624.webp" srcSet="/assets/img/report-spectrum-624.webp 624w, /assets/img/report-spectrum-936.webp 936w" sizes={sizes} width="936" height="561" alt="Report excerpt: harmonic spectrum of the current, by harmonic order" loading="lazy" decoding="async" /></figure>
         <div className="svc__body">
           <p className="svc__num" aria-hidden="true">04</p>
           <Name className="svc__name"><a href="/harmonic-simulation-studies/">Harmonic Simulation Studies</a></Name>

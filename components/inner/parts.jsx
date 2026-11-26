@@ -99,9 +99,7 @@ function Film({ stem }) {
 export function PageHead({ slug, title, kicker = null, lede = null, points = null, actions = null, media = null, plate = false,
   plateWidth = null, crop = false, wide = false, film = null, backdrop = null, post = false, parents = PARENT }) {
   const side = media && !wide;
-  const figCls = ['page-head__media', plate && 'page-head__media--plate plate-bg', crop && 'page-head__media--crop'].filter(Boolean).join(' ');
-  // the plate leaves a margin round its picture, whatever the picture's size
-  const plateStyle = plate && plateWidth ? { '--plate-w': `${Math.min(520, Math.max(320, plateWidth + 160))}px` } : undefined;
+  const figCls = ['page-head__media', 'page-head__media--card', plate && 'page-head__media--plate plate-bg', crop && 'page-head__media--crop'].filter(Boolean).join(' ');
   return (
     <section className={['page-head', (film || backdrop) && 'page-head--bg', post && 'page-head--post'].filter(Boolean).join(' ')} aria-labelledby="page-title">
       {backdrop
@@ -118,19 +116,11 @@ export function PageHead({ slug, title, kicker = null, lede = null, points = nul
           )}
           {actions && <div className="page-head__actions">{actions}</div>}
         </div>
-        {side && <figure className={figCls} style={plateStyle}>{media}</figure>}
+        {side && <figure className={figCls}>{media}</figure>}
       </div>
       {media && wide && <div className="wrap"><figure className="page-head__media page-head__media--wide">{media}</figure></div>}
-      {film && !backdrop && (
-        <>
-          {/* shown by FilmPlayer once the film can play */}
-          <button className="icon-btn page-head__pause" type="button" aria-label="Pause background video" hidden>
-            <Icon name="pause" className="i--pause" />
-            <Icon name="play" className="i--play" />
-          </button>
-          <FilmPlayer section=".page-head" video=".page-head__video" button=".page-head__pause" />
-        </>
-      )}
+      {/* the inner page heads have no pause button (the owner asked for none); FilmPlayer just plays and pauses it with the scroll */}
+      {film && !backdrop && <FilmPlayer section=".page-head" video=".page-head__video" />}
     </section>
   );
 }

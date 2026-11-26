@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the films behind the inner page heads (components/inner/parts.jsx, lib/site.js filmOf), one
 # per product line and section, made like the hero film (tools/build-hero-video.sh): blurred, slightly
-# desaturated and darkened once, here, at 960x540 and 25 fps, in AV1 and H.264, with the first frame
+# desaturated, darkened and slowed to 0.6 speed once, here, at 960x540 and 25 fps, in AV1 and H.264, with the first frame
 # as the still (shown until the film plays, and instead of it with reduced motion or Save-Data).
 #
 # Free Pexels clips (Pexels licence: commercial use allowed, no credit required; credited in NOTES.md):
@@ -26,14 +26,18 @@ mkdir -p tools/.cache public/assets/video public/assets/img
 TMP="$(mktemp -d)"
 GRADE="eq=saturation=0.8:brightness=-0.03:contrast=0.95"
 BLUR="scale=960:540:flags=lanczos,gblur=sigma=3,$GRADE"
+# The films play at 0.6 speed, a calmer backdrop than the hero's. Slowing them in the browser (playbackRate)
+# halves the frames shown per second and looks choppy, so the slowing is done here, with in-between frames
+# made by motion interpolation, and the file still plays at 25 fps.
+SLOW="setpts=1.667*PTS,minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
 
 # encode <stem> <filter graph ending in [v]> <AV1 crf>: busy pictures (fans, video walls) take a higher
 # crf to stay near 200 KB; under the page head's scrim the difference doesn't show. H.264 follows it.
 encode() {
   out="public/assets/video/$1"
-  "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "$2;[v]format=yuv420p10le[o]" -map "[o]" -an \
+  "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "$2;[v]$SLOW,format=yuv420p10le[o]" -map "[o]" -an \
     -c:v libsvtav1 -preset 4 -crf "$3" -svtav1-params tune=0 -movflags +faststart "$out-960x540.av1.mp4"
-  "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "$2;[v]format=yuv420p[o]" -map "[o]" -an \
+  "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "$2;[v]$SLOW,format=yuv420p[o]" -map "[o]" -an \
     -c:v libx264 -preset veryslow -crf $(($3 - 13)) -profile:v high -x264-params aq-mode=3 -movflags +faststart "$out-960x540.h264.mp4"
   "$FF" -hide_banner -loglevel error -y -i "$SRC" -filter_complex "$2" -map "[v]" -frames:v 1 "$TMP/$1.png"
 }

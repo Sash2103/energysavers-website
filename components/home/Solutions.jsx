@@ -16,7 +16,7 @@ export default function Solutions() {
           </div>
         </li>
         <li className="solution">
-          <figure className="solution__media"><Pic src="/assets/img/field-pq-install-1-632.webp" srcSet="/assets/img/field-pq-install-1-480.webp 480w, /assets/img/field-pq-install-1-632.webp 632w" sizes="(min-width: 1100px) 330px, (min-width: 720px) 46vw, 120px" width="632" height="463" alt="Power quality equipment connected in an electrical panel on site" loading="lazy" decoding="async" /></figure>
+          <figure className="solution__media"><Pic src="/assets/img/field-pq-install-1-632.webp" srcSet="/assets/img/field-pq-install-1-480.webp 480w, /assets/img/field-pq-install-1-632.webp 632w, /assets/img/field-pq-install-1-948.webp 948w" sizes="(min-width: 1100px) 330px, (min-width: 720px) 46vw, 120px" width="948" height="694" alt="Power quality equipment connected in an electrical panel on site" loading="lazy" decoding="async" /></figure>
           <div className="solution__body">
             <p className="solution__num" aria-hidden="true">02</p>
             <h3 className="solution__name"><a href="/power-quality-solutions/">Power Quality Solutions<Icon name="arrow" /></a></h3>

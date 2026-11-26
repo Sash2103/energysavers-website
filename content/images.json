@@ -92,31 +92,39 @@
   "white_corners": false
  },
  "2023/01/Untitled-design-92-min.png": {
-  "alpha": true,
+  "alpha": false,
   "files": [
    [
-    200,
-    "assets/img/up/2023-01-untitled-design-92-min-200.webp"
+    960,
+    "assets/img/up/2023-01-untitled-design-92-min-960.webp"
+   ],
+   [
+    1000,
+    "assets/img/up/2023-01-untitled-design-92-min-1000.webp"
    ]
   ],
-  "h": 200,
+  "h": 562,
   "still": null,
-  "tone": 0.7173918722327641,
-  "w": 200,
+  "tone": 0.9038443267463175,
+  "w": 1000,
   "white_corners": false
  },
  "2023/01/Untitled-design-93-min.png": {
-  "alpha": true,
+  "alpha": false,
   "files": [
    [
-    200,
-    "assets/img/up/2023-01-untitled-design-93-min-200.webp"
+    960,
+    "assets/img/up/2023-01-untitled-design-93-min-960.webp"
+   ],
+   [
+    1330,
+    "assets/img/up/2023-01-untitled-design-93-min-1330.webp"
    ]
   ],
-  "h": 200,
+  "h": 748,
   "still": null,
-  "tone": 0.7014496331047742,
-  "w": 200,
+  "tone": 0.8599539698223039,
+  "w": 1330,
   "white_corners": false
  },
  "2023/01/Untitled-design-94-min.png": {
@@ -1541,7 +1549,7 @@
   "still": null,
   "tone": 0.42078303768382425,
   "w": 517,
-  "white_corners": true
+  "white_corners": false
  },
  "2023/03/3.-Sensor-1.png": {
   "alpha": false,

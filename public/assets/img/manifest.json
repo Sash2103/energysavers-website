@@ -6,8 +6,10 @@
   "h": 330,
   "alpha": false,
   "widths": [
-   453
-  ]
+   453,
+   906
+  ],
+  "upscale": true
  },
  "case-emicool": {
   "src": "https://images.pexels.com/photos/17232659/pexels-photo-17232659.jpeg",
@@ -34,8 +36,10 @@
   "h": 329,
   "alpha": false,
   "widths": [
-   453
-  ]
+   453,
+   906
+  ],
+  "upscale": true
  },
  "case-dp-world": {
   "src": "https://images.pexels.com/photos/39621561/pexels-photo-39621561.jpeg",
@@ -105,8 +109,10 @@
   "alpha": false,
   "widths": [
    480,
-   830
-  ]
+   830,
+   1244
+  ],
+  "upscale": true
  },
  "field-pq-install-1": {
   "src": "2023/02/2.-Power-Quality-Solutions-1-min.png",
@@ -116,8 +122,10 @@
   "alpha": false,
   "widths": [
    480,
-   632
-  ]
+   632,
+   948
+  ],
+  "upscale": true
  },
  "field-pq-install-2": {
   "src": "2023/02/2.-Power-Quality-Solutions-2-min.png",
@@ -127,8 +135,10 @@
   "alpha": false,
   "widths": [
    480,
-   691
-  ]
+   691,
+   1036
+  ],
+  "upscale": true
  },
  "field-plant-room": {
   "src": "2023/02/3.-HVAC-Optimization-min.png",
@@ -159,8 +169,10 @@
   "h": 340,
   "alpha": false,
   "widths": [
-   624
-  ]
+   624,
+   936
+  ],
+  "upscale": true
  },
  "report-spectrum": {
   "src": "2023/04/Harmonic-Simulation-Studies-1.png",
@@ -169,8 +181,10 @@
   "h": 374,
   "alpha": false,
   "widths": [
-   624
-  ]
+   624,
+   936
+  ],
+  "upscale": true
  },
  "solution-automation": {
   "src": "2026/04/Siemens-WinCC-in-UAE.jpg",
@@ -425,23 +439,25 @@
   ]
  },
  "p-svg": {
-  "src": "2023/01/Untitled-design-92-min.png",
-  "kind": "cutout",
-  "w": 200,
-  "h": 200,
-  "alpha": true,
+  "src": "local/sinexcel-svg.jpg",
+  "kind": "photo",
+  "w": 1000,
+  "h": 562,
+  "alpha": false,
   "widths": [
-   200
+   480,
+   800
   ]
  },
  "p-ups": {
-  "src": "2023/01/Untitled-design-93-min.png",
-  "kind": "cutout",
-  "w": 200,
-  "h": 200,
-  "alpha": true,
+  "src": "local/sinexcel-ups.jpg",
+  "kind": "photo",
+  "w": 1330,
+  "h": 748,
+  "alpha": false,
   "widths": [
-   200
+   480,
+   800
   ]
  },
  "p-oskar": {
