@@ -10,7 +10,7 @@ Each item is also marked `TODO(owner)` in the source: `components/home/Stats.jsx
    - 64,236 t ÷ 331 GWh ≈ 0.19 t CO2 per MWh. That is about half the usual UAE grid emission factor, so one of the two figures may be off.
 2. **Workplan figures.** These were read off the old case-study diagrams.
    - Were they achieved or projected? Emicool's diagram is titled "Recommended improvement workplan".
-3. **Missing THD and savings figures.** Dubai Medical University Hospital, BID Factory and DP World show "Xx THD" and "% Savings" on the old site. The new page shows these as dashed "to be confirmed" placeholders.
+3. **THD and savings figures.** The old site left these as "Xx THD" and "% Savings" for Dubai Medical University Hospital, BID Factory and DP World. They are no longer shown; the workplans show only the power factor.
    - The old site also reused BID Factory's diagram for DP World.
 4. **Installation count.** "150+ installations" (hero, About) versus "Hundreds of PQ installations in the region" (key highlights). Which is right?
 5. **PQ Equipment Rental text.** The old text described renting backhoes, forklifts and excavators. As approved, it now uses their own PQ analyser wording. The owner may want rental-specific wording.
@@ -82,7 +82,7 @@ Each item is also marked `TODO(owner)` in the source: `components/home/Stats.jsx
 - **About page.** It follows the homepage trims you approved. It keeps the facts, the seven service areas, the certification paragraph, the sustainability paragraph, the highlights, the certificates and the supplier and client names. The filler paragraphs listed under "About, trimmed" are left out, and the logos are shown as names.
 - **OSKAR** (Voltage Optimization page). The sentence crediting Schneider Electric is left out, as in the homepage sheet (item 8).
 - **PQ Equipment Rental.** The backhoe and forklift text is replaced with their PQ analyser wording, as approved for the homepage (item 5).
-- **Adsorption chiller.** The "Advanced Cooling Solutions" paragraph, which describes another company, is still shown. It is marked `TODO(owner)` in the page.
+- **Adsorption chiller.** (Page removed in the ninth round.)
 - **Template leftovers removed:** "Sample Title", "Sample Description", "Description" and "Content missing" (adsorption chiller, Mira charger), plus the app-store badge text on the Mira page, which has no badges to go with it.
 - **Fixed on the old pages:**
   - The SER 20kW Power Module card linked to the SEC Series page.
@@ -316,6 +316,20 @@ Pass means the site does not do it.
   - Repeated items on the inner pages (products, features, benefits) are now cards, so that rows line up, as the owner asked. The cards hold the old pages' own items, and their count and content vary; there is no generic three-card feature row.
   - The AHF section and the sectors' photo panel use sticky positioning, but scrolling stays native (no scroll-jacking).
 
+## Ninth round (2026-11-27)
+
+- **Pause button:** removed from the hero (it was still there); no film on the site has one now. `FilmPlayer` just plays while on screen.
+- **Bold:** list lead-ins are no longer bold (some items had one, some not).
+- **THD placeholders:** the dashed "THD to be confirmed" chips are gone from every case workplan.
+- **Disclosures:** "Full description", "Read more", the phone menu's Products and the blog's "Full article" ease open and shut, and the plus turns a quarter and becomes a minus (`components/behaviour/Disclosures.jsx`).
+- **Inner-page titles:** Bricolage Grotesque (OFL, `public/assets/fonts/`) for page and band titles; the homepage keeps Archivo. List pages (Services, Solutions, Sectors, Case studies, Products) got a picture card in the head so the right side isn't empty. About's "We provide…" is a numbered ledger.
+- **Heat pumps, Industrial applications:** a photo card per industry (Pexels 18631424 food production line, Pexels 12631676 resort pool from above, both 4000+ px) with the old page's items numbered; the Boiler/Calorifier cutouts (383–447 px) are out. "Similar applications in other industries" is now the closing line for both.
+- **Adsorption Chiller removed (owner, 2026-11-27: Fahrenheit, the eCoo manufacturer, has shut down):** its page, its entries in the menus, the Products bench, the HVAC list and the product sheet, its summary and the eCoo pictures are gone. Still mentioning it, as claims about their own work and left for the owner to decide: the Mina A'Salam solar thermal chiller plant (Key highlights photo, the blog post "The first high efficiency chiller plant…", About's "First Solar Thermal Chiller installation" and "Solar Thermal Chillers/Heat Pump" lines, the Solutions card).
+- **UPS, "97% high efficiency":** two diagrams sit side by side in equal plates, enlarged 2× (the files are 454 px; their text is part of the picture). The same rule applies to any band with two or more pictures.
+- **Blog:** every post is a short version (`content/briefs.json`, the post's own sentences) laid out as a story: on wide screens the section pins and the track slides sideways while a current runs along a sine wave and cleans it up (`components/blog/Story.jsx`, `StoryTrack.jsx`); phones and reduced motion get a stack. The full article stays under it behind "Full article". The blog page is a wire with a travelling current, the year numerals stick beside their posts and the cards rise in (CSS scroll-driven animation, no script).
+- **Blog pictures:** their own featured images (1000–2560 px; 1000 px ones enlarged) except 17 that were cartoons, text banners, green-background cutouts or under 800 px, which are Pexels photos: 32529354, 32737485, 11924298, 5554948, 17489157, 30962631, 17489151, 4678065, 3964617, 40068133, 9875418, 5480781, 28675583, 9799743, 13109834.
+- **Who the site belongs to:** energysavers.me is Energy Savers Technical Services LLC (Opal Tower, Business Bay; its Facebook page and LinkedIn page match). Energy Savers FZE (energysavers.ae, Dubai Silicon Oasis, with a German office) is a different company; none of its media is used.
+
 ## Teardown "before you call it done"
 
 - **Icons.** None depend on a font; all are inline SVG.
@@ -335,4 +349,6 @@ Pass means the site does not do it.
 | `node tools/draw-heat-pump.mjs` | Regenerates the exploded heat pump drawing as `components/drawings/HeatPumpDrawing.jsx` |
 | `node tools/contrast-check.mjs` | Contrast audit |
 | `python3 tools/scrape-pages.py` | Saves the old site's pages and posts as JSON in `content/` |
+| `python3 tools/make-briefs.py` | Picks each blog post's short version (opening, up to five headed points, closing line) from its own sentences into `content/briefs.json`; edit that file by hand afterwards |
+| `python3 tools/build-blog-images.py` | Writes the blog's pictures (`public/assets/img/blog/`, `content/blog-images.json`) from their media library, with Pexels photos where theirs are unusable |
 | `python3 tools/build-images.py` | Measures the inner pages' images into `content/images.json`; with `--encode`, writes missing WebP files. The pages themselves are built by `npm run build` |

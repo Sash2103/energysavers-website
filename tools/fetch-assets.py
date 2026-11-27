@@ -69,6 +69,10 @@ MANIFEST = [
     ("sector-frame-datacentre",  pexels(4508751),                                             "photo", [800, 1200, 1600], {"crop": (.1, 0, .633, 1)}),
     ("sector-frame-commercial",  "2023/01/woman-operating-pharmaceutical-production-min.jpg", "photo", [800, 1200, 1600], {"crop": (.413, 0, .947, 1)}),
     ("sector-frame-cooling",     "2023/01/industrial-blue-cooling-tower-min.jpg",             "photo", [800, 1200, 1600], {"crop": (.239, 0, .761, 1)}),
+    # heat pump page, Industrial applications (replaces the 447px Boiler and 383px Calorifier cutouts)
+    # food production line (Pexels 18631424) and a resort pool seen from above (Pexels 12631676)
+    ("app-food-industry", pexels(18631424), "photo", [480, 960, 1440, 1920]),
+    ("app-hospitality",   pexels(12631676), "photo", [480, 960, 1440, 1920]),
     # key highlights: their own photo of the first solar thermal (adsorption) chiller plant, at Mina A'Salam
     ("highlight-adsorption-chiller", "2022/12/1663417779243-min.jpg",                        "photo", [480, 800]),
     # certificates
@@ -89,7 +93,6 @@ MANIFEST = [
     ("p-pq-box-200",     "2023/03/PQ-Box-200-min-1.png",              "cutout", [392]),
     ("p-pq-box-300",     "2023/03/PQ-Box-300-min-1.png",              "cutout", [386]),
     ("p-heat-pump",      "2023/01/heat-pumps-1-min.png",              "cutout", [420, 839]),
-    ("p-adsorption",     "2023/03/Absorption-Chillers-min.png",       "cutout", [277]),
     ("p-air-purifier",   "2023/03/Air-Purifiers-min.png",             "cutout", [369]),
     ("p-bms",            "2023/03/1.-BMS-Servers-controllers.png",    "photo",  [250]),
     ("p-sensors",        "2023/03/3.-Sensor-1-min.png",               "cutout", [517]),

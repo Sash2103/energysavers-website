@@ -26,13 +26,12 @@ export const CASES = [
         "Improves the overall efficiency of the electrical system",
       ] },
     ],
-    // TODO(owner): THD before/after and savings were left as "Xx THD" and "% Savings" on the old site.
     workplan: {
       caption: "Improvement workplan",
       steps: [
-        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF", { todo: "THD to be confirmed" }] },
+        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF"] },
         { label: "Harmonic mitigation" },
-        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF", { todo: "THD and savings to be confirmed" }] },
+        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF"] },
       ],
     },
     register: { year: "2022", name: "Dubai Medical University Hospital, Dubai",
@@ -99,14 +98,13 @@ export const CASES = [
         "High phase load unbalance",
       ] },
     ],
-    // TODO(owner): THD before/after and savings were left as placeholders on the old site.
     workplan: {
       caption: "Improvement workplan",
       steps: [
-        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF", { todo: "THD to be confirmed" }] },
+        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF"] },
         { label: "Power factor corrector" },
         { label: "Harmonic mitigation" },
-        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF", { todo: "THD and savings to be confirmed" }] },
+        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF"] },
       ],
     },
     register: { year: "2021", name: "BID Factory, Al Quoz, Dubai",
@@ -134,10 +132,10 @@ export const CASES = [
     workplan: {
       caption: "Improvement workplan",
       steps: [
-        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF", { todo: "THD to be confirmed" }] },
+        { kind: "start", label: "PQ losses, resonance", values: ["0.98 PF"] },
         { label: "Power factor corrector" },
         { label: "Harmonic mitigation" },
-        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF", { todo: "THD and savings to be confirmed" }] },
+        { kind: "end", label: "Compliance & reliability", values: ["0.99 PF"] },
       ],
     },
     register: { year: "2021", name: "DP World, Dubai",

@@ -15,7 +15,7 @@ written on request; the build stops with the command to run if a page needs an i
 This was the image half of the old tools/build-pages.py; the measurements are unchanged.
 """
 import json, os, re, subprocess, sys
-from PIL import Image, ImageSequence
+from PIL import Image, ImageFilter, ImageSequence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "content")
@@ -33,6 +33,14 @@ STILL_ONLY = {"2023/04/sec-200-support-right.gif"}
 SWAP = {
     "2023/01/Untitled-design-92-min.png": "sinexcel-svg.jpg",   # Static Var Generator
     "2023/01/Untitled-design-93-min.png": "sinexcel-ups.jpg",   # Uninterrupted Power Supply
+}
+
+
+# Diagrams that only exist at ~450 px: written at twice the width (Lanczos + a light unsharp mask) so they stay
+# soft rather than blocky on a retina screen. Their text is part of the picture; a vector redraw would need the source.
+UPSCALE = {
+    "2023/03/97-high-efficiency-on-line-mode-1.png": 2,
+    "2023/03/97-high-efficiency-on-line-mode-2.png": 2,
 }
 
 
@@ -77,11 +85,13 @@ def measure(path, encode):
         info["files"], info["still"] = [[w, out]], still
     else:
         ladder = [W] if W <= 960 else [960, W] if W <= 1600 else [960, 1600]
+        if path in UPSCALE: ladder = [W, W * UPSCALE[path]]
         base = rgba if info["alpha"] else rgba.convert("RGB")
         for w in ladder:
             out = f"{IMG_DIR}/{stem}-{w}.webp"
             if encode and not os.path.exists(os.path.join(PUBLIC, out)):
                 r = base if w == W else base.resize((w, round(H * w / W)), Image.LANCZOS)
+                if w > W: r = r.filter(ImageFilter.UnsharpMask(1.2, 60, 2))
                 photo = path.lower().endswith((".jpg", ".jpeg"))
                 r.save(os.path.join(PUBLIC, out), "WEBP", quality=80 if photo else 88, method=6)
             info["files"].append([w, out])

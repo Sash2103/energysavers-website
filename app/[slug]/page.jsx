@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import Shell from '@/components/site/Shell';
 import { allSlugs, buildPage, pageTitle } from '@/lib/pages';
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }) {
 export default async function InnerPage({ params }) {
   const { slug } = await params;
   const page = buildPage(slug);
+  preload('/assets/fonts/bricolage-grotesque-var.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (
     <Shell top={page.top} current={slug} contact={page.contact} extra={page.extra}>
       {page.main}

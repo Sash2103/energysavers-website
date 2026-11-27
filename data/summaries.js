@@ -59,15 +59,6 @@ export const SUMMARIES = {
       'increased energy efficiency and lower operating costs',
     ],
   },
-  'adsorption-chiller': {
-    lede: 1,
-    points: [
-      'This process requires no electrical power',
-      'Electricity savings of up to 80 % for the entire system are possible',
-      'Only pure water is used as refrigerant',
-      'Cooling capacity up to 100.0 kW',
-    ],
-  },
   'air-purifiers-smoke-filters': {
     lede: 1,
     points: [

@@ -30,7 +30,6 @@ const LINES = [
     text: "HVAC stands for Heating, Ventilation, and Air Conditioning. It is a system used to regulate the temperature, humidity, and air quality in a building or space.",
     products: [
       ["heat-pump", "Heat Pumps System"],
-      ["adsorption", "Adsorption Chiller"],
       ["air-purifier", "Air Purifiers / Smoke Filters"],
     ],
   },

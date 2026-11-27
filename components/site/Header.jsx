@@ -25,7 +25,6 @@ const PRODUCT_MENU = [
   ]],
   ['hvac', 'HVAC', [
     ['heat-pumps', 'Heat Pumps System'],
-    ['adsorption-chiller', 'Adsorption Chiller'],
     ['air-purifiers-smoke-filters', 'Air Purifiers / Smoke Filters'],
   ]],
   ['automation', 'Automation', [

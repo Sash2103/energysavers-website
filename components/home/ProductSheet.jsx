@@ -119,24 +119,6 @@ export default function ProductSheet() {
             </div>
           </div>
         </article>
-        <article className="product" id="product-adsorption" data-line="HVAC" hidden>
-          <div className="product__media product__media--tall"><Pic src="/assets/img/p-adsorption-277.webp" width="277" height="460" alt="eCoo adsorption chiller" loading="lazy" decoding="async" /></div>
-          <div className="product__text">
-            <h2 className="product__name"><a href="/adsorption-chiller/">Adsorption Chiller<Icon name="arrow" /></a></h2>
-            <p className="product__models">eCoo 20 ST · eCoo 20X · eCoo 30X · eCoo 30</p>
-            <p>An adsorption chiller is a type of cooling system that uses an adsorbent material to absorb and store a refrigerant, such as water vapor, and then releases it to provide cooling. Our cooling systems are based on the innovative adsorption cooling process. In this way, they turn existing heat into cold.</p>
-            <ul className="specs">
-              <li>Electricity savings of up to 80% for the entire system are possible</li>
-              <li>Only pure water is used as refrigerant</li>
-              <li>The cooling modules contain no moving parts</li>
-              <li>Hot water temperature 50–95 °C · Chilled water temperature 8–21 °C</li>
-            </ul>
-            <div className="product__actions">
-              <a className="btn btn--primary" href="#contact" data-enquire="Adsorption Chiller">Contact us</a>
-              <a className="text-link" href="https://www.energysavers.me/wp-content/uploads/2023/03/Data-Sheet-eCoo-40X-201905-1.pdf">Datasheet (PDF) <Icon name="external" /></a>
-            </div>
-          </div>
-        </article>
         <article className="product" id="product-air-purifier" data-line="HVAC" hidden>
           <div className="product__media"><Pic src="/assets/img/p-air-purifier-369.webp" width="369" height="409" alt="Ceiling air purifier shown with its filter and grille separated" loading="lazy" decoding="async" /></div>
           <div className="product__text">

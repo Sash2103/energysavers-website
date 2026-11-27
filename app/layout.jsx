@@ -2,6 +2,7 @@ import { preload } from 'react-dom';
 import './globals.css';
 import Sprite from '@/components/site/Sprite';
 import Loader from '@/components/site/Loader';
+import Disclosures from '@/components/behaviour/Disclosures';
 
 // Private preview of a proposed redesign. Keep it out of search engines until the owner approves it.
 export const metadata = {
@@ -61,6 +62,7 @@ export default function RootLayout({ children }) {
         <Sprite />
         <a className="skip-link" href="#main">Skip to content</a>
         <Loader />
+        <Disclosures />
         {children}
       </body>
     </html>

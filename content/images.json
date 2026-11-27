@@ -799,20 +799,6 @@
   "w": 225,
   "white_corners": true
  },
- "2023/02/absorption-chillers-min.png": {
-  "alpha": true,
-  "files": [
-   [
-    250,
-    "assets/img/up/2023-02-absorption-chillers-min-250.webp"
-   ]
-  ],
-  "h": 250,
-  "still": null,
-  "tone": 0.7264640557275558,
-  "w": 250,
-  "white_corners": false
- },
  "2023/02/agthia-min.png": {
   "alpha": false,
   "files": [
@@ -1439,20 +1425,6 @@
   "w": 1203,
   "white_corners": false
  },
- "2023/03/1.-eCoo-20-ST-min.png": {
-  "alpha": false,
-  "files": [
-   [
-    300,
-    "assets/img/up/2023-03-1-ecoo-20-st-min-300.webp"
-   ]
-  ],
-  "h": 300,
-  "still": null,
-  "tone": 0.8514754503676488,
-  "w": 300,
-  "white_corners": true
- },
  "2023/03/2.-PQ-Audit-Measurement-1-min.png": {
   "alpha": false,
   "files": [
@@ -1523,20 +1495,6 @@
   "w": 513,
   "white_corners": false
  },
- "2023/03/2.-eCoo-20X-min.png": {
-  "alpha": false,
-  "files": [
-   [
-    224,
-    "assets/img/up/2023-03-2-ecoo-20x-min-224.webp"
-   ]
-  ],
-  "h": 225,
-  "still": null,
-  "tone": 0.8940118558517189,
-  "w": 224,
-  "white_corners": true
- },
  "2023/03/3.-Sensor-1-min.png": {
   "alpha": false,
   "files": [
@@ -1563,20 +1521,6 @@
   "still": null,
   "tone": 0.416220500153187,
   "w": 250,
-  "white_corners": true
- },
- "2023/03/3.-eCoo-30X-min.png": {
-  "alpha": false,
-  "files": [
-   [
-    300,
-    "assets/img/up/2023-03-3-ecoo-30x-min-300.webp"
-   ]
-  ],
-  "h": 300,
-  "still": null,
-  "tone": 0.8840045986519631,
-  "w": 300,
   "white_corners": true
  },
  "2023/03/4.-Power-Supply-min.png": {
@@ -1606,20 +1550,6 @@
   "tone": 0.5820239100796576,
   "w": 250,
   "white_corners": false
- },
- "2023/03/4.-eCoo-30X-min.png": {
-  "alpha": false,
-  "files": [
-   [
-    225,
-    "assets/img/up/2023-03-4-ecoo-30x-min-225.webp"
-   ]
-  ],
-  "h": 225,
-  "still": null,
-  "tone": 0.8427447931985308,
-  "w": 225,
-  "white_corners": true
  },
  "2023/03/5.-PQ-Equipment-Rental-1-min.png": {
   "alpha": false,
@@ -1683,6 +1613,10 @@
    [
     454,
     "assets/img/up/2023-03-97-high-efficiency-on-line-mode-1-454.webp"
+   ],
+   [
+    908,
+    "assets/img/up/2023-03-97-high-efficiency-on-line-mode-1-908.webp"
    ]
   ],
   "h": 320,
@@ -1697,26 +1631,16 @@
    [
     459,
     "assets/img/up/2023-03-97-high-efficiency-on-line-mode-2-459.webp"
+   ],
+   [
+    918,
+    "assets/img/up/2023-03-97-high-efficiency-on-line-mode-2-918.webp"
    ]
   ],
   "h": 323,
   "still": null,
   "tone": 1,
   "w": 459,
-  "white_corners": false
- },
- "2023/03/Absorption-Chillers-min.png": {
-  "alpha": true,
-  "files": [
-   [
-    277,
-    "assets/img/up/2023-03-absorption-chillers-min-277.webp"
-   ]
-  ],
-  "h": 460,
-  "still": null,
-  "tone": 0.7231526556510299,
-  "w": 277,
   "white_corners": false
  },
  "2023/03/Air-Purifiers-min.png": {
@@ -2087,20 +2011,6 @@
   "w": 55,
   "white_corners": false
  },
- "2023/03/product-benefit-1.png": {
-  "alpha": true,
-  "files": [
-   [
-    55,
-    "assets/img/up/2023-03-product-benefit-1-55.webp"
-   ]
-  ],
-  "h": 55,
-  "still": null,
-  "tone": 0.781636270778924,
-  "w": 55,
-  "white_corners": false
- },
  "2023/03/product-benefit-2-1.png": {
   "alpha": true,
   "files": [
@@ -2112,20 +2022,6 @@
   "h": 55,
   "still": null,
   "tone": 0.7813897930283231,
-  "w": 55,
-  "white_corners": false
- },
- "2023/03/product-benefit-2.png": {
-  "alpha": true,
-  "files": [
-   [
-    55,
-    "assets/img/up/2023-03-product-benefit-2-55.webp"
-   ]
-  ],
-  "h": 55,
-  "still": null,
-  "tone": 0.7789659927660374,
   "w": 55,
   "white_corners": false
  },
@@ -2143,20 +2039,6 @@
   "w": 55,
   "white_corners": false
  },
- "2023/03/product-benefit-3.png": {
-  "alpha": true,
-  "files": [
-   [
-    55,
-    "assets/img/up/2023-03-product-benefit-3-55.webp"
-   ]
-  ],
-  "h": 55,
-  "still": null,
-  "tone": 0.781486432213635,
-  "w": 55,
-  "white_corners": false
- },
  "2023/03/product-benefit-4-1.png": {
   "alpha": true,
   "files": [
@@ -2171,20 +2053,6 @@
   "w": 55,
   "white_corners": false
  },
- "2023/03/product-benefit-4.png": {
-  "alpha": true,
-  "files": [
-   [
-    55,
-    "assets/img/up/2023-03-product-benefit-4-55.webp"
-   ]
-  ],
-  "h": 55,
-  "still": null,
-  "tone": 0.7813705164789323,
-  "w": 55,
-  "white_corners": false
- },
  "2023/03/product-benefit-5-1.png": {
   "alpha": true,
   "files": [
@@ -2196,20 +2064,6 @@
   "h": 55,
   "still": null,
   "tone": 0.7822933480919234,
-  "w": 55,
-  "white_corners": false
- },
- "2023/03/product-benefit-5.png": {
-  "alpha": true,
-  "files": [
-   [
-    55,
-    "assets/img/up/2023-03-product-benefit-5-55.webp"
-   ]
-  ],
-  "h": 55,
-  "still": null,
-  "tone": 0.7811605018599074,
   "w": 55,
   "white_corners": false
  },

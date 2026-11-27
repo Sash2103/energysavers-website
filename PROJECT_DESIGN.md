@@ -3,7 +3,7 @@
 ## 1. Product context
 - **Product:** Energy Savers Technical Services LLC, an engineering contractor in Dubai and Riyadh.
   - Power quality: AHF, SVG, voltage optimisation, UPS, PQ analysers.
-  - HVAC: heat pumps, adsorption chillers, air purification.
+  - HVAC: heat pumps, air purification.
   - Automation/SCADA/BMS.
   - EV chargers.
 - **Target users:** facility managers, electrical and MEP engineers, and procurement at hotels, hospitals, factories, ports, malls and cooling plants in the UAE and KSA.
@@ -93,8 +93,8 @@ The whole site is on ink, in the hero's scheme (seventh round: the owner found t
 
 ## 10. Motion
 - **Purpose:** motion only explains a mechanism or confirms an action.
-- **Hero film:** a 15 s loop, blurred and graded when it is made (`tools/build-hero-video.sh`), 173 KB in AV1. It plays only while the hero is on screen, has a pause button, and never loads with reduced motion, Save-Data or 2G; the still frame stays instead. (It replaced the harmonic waveform, which the owner found added nothing.)
-- **Page-head films:** one per product line and section (`tools/build-head-films.sh`), made like the hero film, 66–216 KB in AV1. Still shots crossfade end into start; moving shots play forward then back, so no loop jumps. Same rules as the hero: on screen only, pause button, never with reduced motion, Save-Data or 2G (`components/behaviour/FilmPlayer.jsx`, shared with the hero).
+- **Hero film:** a 15 s loop, blurred and graded when it is made (`tools/build-hero-video.sh`), 173 KB in AV1. It plays only while the hero is on screen, has no pause button (the owner asked for it to go, three times), and never loads with reduced motion, Save-Data or 2G; the still frame stays instead. (It replaced the harmonic waveform, which the owner found added nothing.)
+- **Page-head films:** one per product line and section (`tools/build-head-films.sh`), made like the hero film, 66–216 KB in AV1. Still shots crossfade end into start; moving shots play forward then back, so no loop jumps. Same rules as the hero: on screen only, no pause button, never with reduced motion, Save-Data or 2G (`components/behaviour/FilmPlayer.jsx`, shared with the hero).
 - **AHF and heat pump:** the same blueprint treatment: a scroll-linked explode on desktop with three steps (no scroll-jacking); the part for the current step fills lime. The heat pump section is mirrored (drawing on the left). On phones each plays once. With reduced motion they are shown static and exploded.
 - **Workplans:** the lime "current" runs once, at a steady 3 s with a pulse at its tip, lighting each step as it arrives (the owner found 1.6 s too fast to notice, then 4.5 s a little slow).
 - **About statement:** typed out once when it scrolls into view, about 5 s, behind a lime square caret that blinks twice and goes. The whole sentence is in the page, and shows at once with reduced motion. The only typed text on the site.

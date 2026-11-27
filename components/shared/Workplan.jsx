@@ -10,10 +10,7 @@ export default function Workplan({ caption, steps }) {
             {s.kind === 'start' && <span className="vh">Starting point: </span>}
             {s.kind === 'end' && <span className="vh">Result: </span>}
             <span className="wp__label">{s.label}</span>
-            {(s.values || []).map((v, j) => typeof v === 'string'
-              ? <span className="wp__value" key={j}>{v}</span>
-              // a figure the owner still has to confirm, shown as a dashed placeholder
-              : <span className="wp__value wp__value--todo" key={j}>{v.todo}</span>)}
+            {(s.values || []).map((v, j) => <span className="wp__value" key={j}>{v}</span>)}
           </li>
         ))}
       </ol>

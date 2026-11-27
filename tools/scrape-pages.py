@@ -22,7 +22,7 @@ SITE = "https://www.energysavers.me/"
 
 PAGES = """about products power-quality ahf static-var-generator voltage-optimizers uninterrupted-power-supply
 power-quality-mobile-anlayser pq-box-50 pq-box-150-the-mobile-power-quality-allrounder pq-box-200-the-mobile-tool-for-the-expert
-pq-box-300-the-mobile-high-frequency-power-quality-tool hvac heat-pumps adsorption-chiller air-purifiers-smoke-filters
+pq-box-300-the-mobile-high-frequency-power-quality-tool hvac heat-pumps air-purifiers-smoke-filters
 automation bms-servers-controllers sensors power-supply smart-meters ev-chargers 360480kw-distributed-charger
 sec-200-240kw-integrated-charger sec-series sec-40-80kw-integrated-charger interstellar-ac-charger mira-ac-charger
 ser-series ser-series-40kw-power-module solutions power-quality-audits power-quality-solutions hvac-optimization

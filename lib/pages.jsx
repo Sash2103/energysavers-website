@@ -10,6 +10,12 @@ import Workplan from '@/components/shared/Workplan';
 import { CasePhoto, Scope } from '@/components/shared/CaseArticle';
 import { ABOUT_LEDE, Certs, Highlights, Names } from '@/components/shared/About';
 import { INSIGHTS_INTRO } from '@/components/home/Insights';
+import Applications from '@/components/inner/Applications';
+import Story from '@/components/blog/Story';
+import BlogPic from '@/components/blog/BlogPic';
+import BlogIndex from '@/components/blog/BlogIndex';
+import StoryTrack from '@/components/behaviour/StoryTrack';
+import { blogImage, brief, secondImage } from './blog';
 import PhaseTabs from '@/components/behaviour/PhaseTabs';
 import { Fold, PageHead, band, chars, columns, contactButton, docLink, inline, joinHeadings, list, nextId, onPlate, pageText, prose, siblings, ulHtml } from '@/components/inner/parts';
 import { CASES, caseByKey } from '@/data/cases';
@@ -30,7 +36,7 @@ for (const p of loadPosts()) parents.set(p.slug, 'blog');
 const newCtx = (slug, known = s => LABEL.has(s)) => ({ slug, ids: { n: 0 }, known });
 
 /* ------------------------------------------------------------------ page types */
-// TODO(owner) notes for single pages (OSKAR, PQ Equipment Rental, Adsorption Chiller, EV Chargers) are in OVERRIDES, lib/site.js.
+// TODO(owner) notes for single pages (OSKAR, PQ Equipment Rental, EV Chargers) are in OVERRIDES, lib/site.js.
 function generic(slug) {
   const d = loadPage(slug);
   const ctx = newCtx(slug);
@@ -105,7 +111,8 @@ function generic(slug) {
         points={points} actions={actions} media={m} plate={plate} plateWidth={plateWidth} crop={crop} film={filmOf(slug)} />
       {fold && <Fold blocks={fold} ctx={ctx} />}
       {text && band(slug, text, ctx)}
-      {list(joinHeadings(secs).map(s => band(slug, s, ctx)))}
+      {list(joinHeadings(secs).map(s => (slug === 'heat-pumps' && s.some(b => /^industrial applications$/i.test(b.text || ''))
+        ? <Applications blocks={s} /> : band(slug, s, ctx))))}
       {siblings(slug)}
     </>,
   };
@@ -136,7 +143,8 @@ function products() {
     title: 'Products',
     description: loadPage('products').description,
     main: <>
-      <PageHead slug="products" title="Our products" film={filmOf('products')} />
+      <PageHead slug="products" title="Our products" film={filmOf('products')}
+        media={<HomeImg name="p-ahf" alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} plate />
       <div className="bench bench--page">
         <div className="wrap">
           <ProductLines page />
@@ -151,7 +159,8 @@ function services() {
     title: 'Services',
     description: loadPage('services').description,
     main: <>
-      <PageHead slug="services" title="Our services" film={filmOf('services')} />
+      <PageHead slug="services" title="Our services" film={filmOf('services')}
+        media={<HomeImg name="field-panel-analyser" alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} />
       <div className="band band--untitled">
         <div className="wrap">
           <ServiceCards page />
@@ -169,7 +178,8 @@ function solutions() {
     title: 'Solutions',
     description: d.description,
     main: <>
-      <PageHead slug="solutions" title="Our solutions" film={filmOf('solutions')} />
+      <PageHead slug="solutions" title="Our solutions" film={filmOf('solutions')}
+        media={<HomeImg name="solution-automation" alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} />
       {list(d.sections.map(s => band('solutions', normalize(s.blocks, 'solutions'), ctx)))}
     </>,
   };
@@ -180,7 +190,8 @@ function sectorsIndex() {
     title: 'Sectors',
     description: loadPage('sectors').description,
     main: <>
-      <PageHead slug="sectors" title="Our sectors" lede={<p>{SECTORS_INTRO}</p>} film={filmOf('sectors')} />
+      <PageHead slug="sectors" title="Our sectors" lede={<p>{SECTORS_INTRO}</p>} film={filmOf('sectors')}
+        media={<HomeImg name="sector-frame-cooling" alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} />
       <div className="band band--untitled">
         <div className="wrap band__grid">
           <div className="band__wide">
@@ -228,7 +239,8 @@ function casesIndex() {
     title: 'Case studies',
     description: 'Power quality, HVAC and automation projects by Energy Savers in Dubai.',
     main: <>
-      <PageHead slug="case-studies" title="Case studies" film={filmOf('case-studies')} />
+      <PageHead slug="case-studies" title="Case studies" film={filmOf('case-studies')}
+        media={<HomeImg name="case-burj-al-arab" alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} />
       <div className="band band--untitled">
         <div className="wrap band__grid">
           <div className="band__wide">{caseCards(CASES.map(c => c.key))}</div>
@@ -346,10 +358,17 @@ function about() {
     main: <>
       <PageHead slug="about" title="About us" lede={<p>{ABOUT_LEDE}</p>}
         backdrop={<HomeImg name="about-business-bay" alt="Business Bay, Dubai, at dusk" sizes="(max-width: 959px) 160vw, 100vw" eager className="page-head__photo" />} />
-      <section className="band" aria-labelledby="about-areas">
-        <div className="wrap band__grid">
-          <h2 className="band__title band__title--long" id="about-areas">{tidy(areasHeading.text)}</h2>
-          <div className="band__body prose">{ulHtml(areas, ctx)}</div>
+      <section className="band band--areas" aria-labelledby="about-areas">
+        <div className="wrap">
+          <h2 className="band__title band__title--areas" id="about-areas">{tidy(areasHeading.text)}</h2>
+          <ol className="areas">
+            {areas.items.map((it, i) => (
+              <li className="areas__item" key={i}>
+                <span className="areas__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="areas__text">{inline(it)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <section className="band on-ink-2" aria-labelledby="about-focus">
@@ -389,27 +408,12 @@ function contactPage() {
 }
 
 function blog() {
-  const years = new Map();
-  for (const p of loadPosts()) {
-    const y = p.date.slice(0, 4);
-    if (!years.has(y)) years.set(y, []);
-    years.get(y).push(p);
-  }
   return {
     title: 'Blog',
     description: INSIGHTS_INTRO,
     main: <>
       <PageHead slug="blog" title="Our latest news" lede={<p>{INSIGHTS_INTRO}</p>} film={filmOf('blog')} />
-      <div className="band band--untitled">
-        <div className="wrap">
-          {[...years.keys()].sort().reverse().map(y => (
-            <section className="blog-year" aria-labelledby={'y' + y} key={y}>
-              <h2 className="blog-year__title" id={'y' + y}>{y}</h2>
-              <ul className="posts">{years.get(y).map(p => <PostLink post={p} key={p.slug} />)}</ul>
-            </section>
-          ))}
-        </div>
-      </div>
+      <BlogIndex posts={loadPosts()} />
     </>,
   };
 }
@@ -428,10 +432,16 @@ function post(i) {
     description: Array.from(p.excerpt.split(' [&hellip;]').join('').split(' […]').join('')).slice(0, 300).join(''),
     main: <>
       <PageHead slug={p.slug} title={oneLine(p.title)} kicker={<time dateTime={p.date}>{fmtDate(p.date)}</time>} post parents={parents}
-        film={filmOf(p.slug, parents)} />
-      <article className="band band--article" aria-labelledby="page-title">
+        film={filmOf(p.slug, parents)}
+        media={<BlogPic image={blogImage(p.slug)} alt="" sizes="(min-width: 960px) 36vw, 100vw" eager />} />
+      <Story slug={p.slug} title={oneLine(p.title)} brief={brief(p.slug)} photo={secondImage(p.slug)} />
+      <StoryTrack />
+      <article className="band band--article" id="full-article" aria-label="Full article">
         <div className="wrap">
-          <div className="article prose">{list(prose(blocks, ctx, 3, true))}</div>
+          <details className="article-fold">
+            <summary className="article-fold__summary">Full article</summary>
+            <div className="article prose">{list(prose(blocks, ctx, 3, true))}</div>
+          </details>
         </div>
       </article>
       {(prev || next) && (

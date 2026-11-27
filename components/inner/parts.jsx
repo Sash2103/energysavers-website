@@ -22,14 +22,14 @@ export function Lines({ text }) {
   return list(text.split('\n').map((x, i) => (i ? <><br />{x}</> : x)));
 }
 
-/** A paragraph or list item, with its bold lead-in */
+/** A paragraph or list item (its lead-in is no longer bold) */
 export function inline(b) {
   const t = textOf(b);
   const lead = typeof b === 'string' ? null : b.lead;
   if (lead && t.startsWith(lead)) {
     const rest = t.slice(lead.length);
     const sep = [':', '-', '–', ' '].includes(Array.from(rest)[0]) ? '' : ' ';
-    return <><strong><Lines text={lead} /></strong>{sep}<Lines text={rest} /></>;
+    return <><Lines text={lead} />{sep}<Lines text={rest} /></>;   // no bold: the owner found a bold lead on some items and not others odd
   }
   return <Lines text={t} />;
 }
@@ -398,6 +398,8 @@ export function band(slug, blocks, ctx) {
     } else wide.push(b);
   }
   if (aside.length && !introText.length && !items.length) { wide = [...aside, ...wide]; aside = []; }  // an image on its own: give it the room
+  // two or more pictures belong side by side, in equal plates, not one beside the text and one centred below
+  if (aside.length && !items.length && aside.length + wide.filter(b => b.t === 'img').length >= 2) { wide = [...aside, ...wide]; aside = []; }
   const size = chars(introText);
   const tables = introText.some(b => b.t === 'ul' && b.items.some(i => textOf(i).includes('\n')));
   let shape;

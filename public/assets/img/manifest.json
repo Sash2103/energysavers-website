@@ -373,6 +373,32 @@
    1
   ]
  },
+ "app-food-industry": {
+  "src": "https://images.pexels.com/photos/18631424/pexels-photo-18631424.jpeg",
+  "kind": "photo",
+  "w": 8368,
+  "h": 5584,
+  "alpha": false,
+  "widths": [
+   480,
+   960,
+   1440,
+   1920
+  ]
+ },
+ "app-hospitality": {
+  "src": "https://images.pexels.com/photos/12631676/pexels-photo-12631676.jpeg",
+  "kind": "photo",
+  "w": 4000,
+  "h": 2250,
+  "alpha": false,
+  "widths": [
+   480,
+   960,
+   1440,
+   1920
+  ]
+ },
  "highlight-adsorption-chiller": {
   "src": "2022/12/1663417779243-min.jpg",
   "kind": "photo",
@@ -530,16 +556,6 @@
   "widths": [
    420,
    839
-  ]
- },
- "p-adsorption": {
-  "src": "2023/03/Absorption-Chillers-min.png",
-  "kind": "cutout",
-  "w": 277,
-  "h": 460,
-  "alpha": true,
-  "widths": [
-   277
   ]
  },
  "p-air-purifier": {

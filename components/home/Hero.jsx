@@ -53,13 +53,8 @@ export default function Hero() {
           <li>Dubai · Riyadh</li>
           <li>ISO 9001:2015</li>
         </ul>
-        {/* shown by FilmPlayer once the film can play */}
-        <button className="icon-btn hero__pause" type="button" aria-label="Pause background video" hidden>
-          <Icon name="pause" className="i--pause" />
-          <Icon name="play" className="i--play" />
-        </button>
       </div>
-      <FilmPlayer section=".hero" video=".hero__video" button=".hero__pause" />
+      <FilmPlayer section=".hero" video=".hero__video" />
     </section>
   );
 }
